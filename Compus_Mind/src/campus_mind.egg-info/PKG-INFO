@@ -1,0 +1,69 @@
+Metadata-Version: 2.4
+Name: campus-mind
+Version: 0.1.0
+Summary: Bilingual (Arabic/English) text and voice university RAG system with VLM layout extraction and Qdrant hybrid search.
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
+Requires-Dist: aiosqlite>=0.20.0
+Requires-Dist: fastapi>=0.115.0
+Requires-Dist: fastembed>=0.5.0
+Requires-Dist: httpx>=0.27.0
+Requires-Dist: openai>=1.60.0
+Requires-Dist: pillow>=10.4.0
+Requires-Dist: pydantic>=2.7.0
+Requires-Dist: pydantic-settings>=2.4.0
+Requires-Dist: pymupdf>=1.25.0
+Requires-Dist: python-multipart>=0.0.12
+Requires-Dist: qdrant-client>=1.13.0
+Requires-Dist: streamlit>=1.40.0
+Requires-Dist: uvicorn[standard]>=0.32.0
+Provides-Extra: dev
+Requires-Dist: pytest>=8.3.0; extra == "dev"
+Requires-Dist: pytest-asyncio>=0.24.0; extra == "dev"
+Requires-Dist: ruff>=0.7.0; extra == "dev"
+
+# Campus Mind 🎓
+
+Bilingual (**Arabic & English**) text and voice university RAG assistant built with **OpenAI API**, **Qdrant Hybrid Search (Dense + BM25 RRF)**, **SQLite persistent memory**, **FastAPI**, and **Streamlit**.
+
+## Key Capabilities
+- **Layout-Aware VLM OCR/JSON Extractor**: Renders PDF pages to PNG (`200 DPI`) and extracts canonical UTF-8 Arabic/English prose, numbered rules, RTL/LTR Markdown tables, chart values, and UML/flowchart descriptions using OpenAI Vision Structured Outputs (`Pydantic`).
+- **Bilingual Hybrid Search with Qdrant**: Combines `text-embedding-3-large` dense vectors and `Qdrant/bm25` sparse vectors via Reciprocal Rank Fusion (RRF), plus Arabic NFKC/BM25 normalization and metadata filtering (`doc_category`, `subject_name`, `language`, `doc_id`).
+- **Query Router & Bilingual Rewriter**: Routes between `general_query`, `subject_material`, and `university_rules`, resolves follow-up pronouns from SQLite memory, and expands queries into Arabic + English variants.
+- **Page-Level Visual Citations**: Grounded answers cite exact document names and page numbers with rendered page PNG previews in the Streamlit UI.
+- **Voice Input (STT)**: Transcribes Arabic, English, and mixed academic voice questions using `gpt-4o-transcribe` (with `whisper-1` fallback).
+
+## Quickstart (Local Python Dev)
+1. Create `.env` from `.env.example` and add your `OPENAI_API_KEY`:
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+2. Install dependencies:
+   ```powershell
+   pip install -e ".[dev]"
+   ```
+3. Ingest the 3 sample PDFs (`ML_English.pdf`, `اخلاقيات_مهنية.pdf`, `Rules.pdf`):
+   ```powershell
+   python scripts/ingest_samples.py
+   ```
+4. Start the FastAPI backend and Streamlit frontend in two terminals:
+   ```powershell
+   uvicorn campus_mind.api.main:app --host 0.0.0.0 --port 8000
+   streamlit run src/campus_mind/ui/app.py
+   ```
+
+## Docker Compose (Qdrant + FastAPI + Streamlit)
+```powershell
+Copy-Item .env.example .env
+docker compose up --build
+```
+- Streamlit UI: `http://localhost:8501`
+- FastAPI Docs: `http://localhost:8000/docs`
+- Qdrant Dashboard: `http://localhost:6333/dashboard`
+
+## Testing & Evaluation
+```powershell
+pytest -v
+ruff check src tests eval scripts
+python eval/run_eval.py
+```

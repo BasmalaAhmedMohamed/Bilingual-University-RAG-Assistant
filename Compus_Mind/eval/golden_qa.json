@@ -1,0 +1,102 @@
+[
+  {
+    "id": "ml_ar_taxonomy_diagram",
+    "question": "ما هي أنواع التعلم الآلي الموضحة في الرسم التوضيحي وما أمثلة خوارزميات التصنيف؟",
+    "expected_route": "subject_material",
+    "expected_answer_language": "ar",
+    "expected_doc_name": "ML_English.pdf",
+    "expected_pages": [1],
+    "expected_keywords": ["Supervised", "Unsupervised", "Classification", "Neural Network", "Random Forest"],
+    "expected_grounded": true
+  },
+  {
+    "id": "ml_en_components_diagram",
+    "question": "What are the main components of a machine learning algorithm and what goes into the feature matrix X?",
+    "expected_route": "subject_material",
+    "expected_answer_language": "en",
+    "expected_doc_name": "ML_English.pdf",
+    "expected_pages": [2, 3],
+    "expected_keywords": ["representation", "tunable model", "optimization", "trained model"],
+    "expected_grounded": true
+  },
+  {
+    "id": "rules_en_scanned_arabic",
+    "question": "What do rules 16 and 17 in the Work Rules (قواعد العمل) say about student privacy and private tutoring?",
+    "expected_route": "university_rules",
+    "expected_answer_language": "en",
+    "expected_doc_name": "Rules.pdf",
+    "expected_pages": [1],
+    "expected_keywords": ["secrets", "private", "16", "17"],
+    "expected_grounded": true
+  },
+  {
+    "id": "rules_ar_line_chart",
+    "question": "كم بلغت نسبة تحسن الشركة في عام 2014 وعام 2018 حسب الرسم البياني؟",
+    "expected_route": "university_rules",
+    "expected_answer_language": "ar",
+    "expected_doc_name": "Rules.pdf",
+    "expected_pages": [2],
+    "expected_keywords": ["50", "70", "2014", "2018"],
+    "expected_grounded": true
+  },
+  {
+    "id": "rules_ar_uml_diagram",
+    "question": "ما هي خطوات إرسال البيانات إلى الإدارة المتخصصة وماذا يحدث عند رفض البيانات؟",
+    "expected_route": "university_rules",
+    "expected_answer_language": "ar",
+    "expected_doc_name": "Rules.pdf",
+    "expected_pages": [3],
+    "expected_keywords": ["user name", "Get details", "Validate data", "Rejected", "Accepted", "اسم المستخدم", "التحقق", "رفض", "قبول"],
+    "expected_grounded": true
+  },
+  {
+    "id": "rules_en_rtl_attendance_table",
+    "question": "What are the arrival time, departure time, and total working hours for Employee 3 (موظف 3)?",
+    "expected_route": "university_rules",
+    "expected_answer_language": "en",
+    "expected_doc_name": "Rules.pdf",
+    "expected_pages": [4],
+    "expected_keywords": ["9:00", "4:20", "7:20"],
+    "expected_grounded": true
+  },
+  {
+    "id": "rules_ar_maintenance_schedule",
+    "question": "متى يبدأ وينتهي العمل على صيانة ماكينة ringframe في الجدول الأسبوعي؟",
+    "expected_route": "university_rules",
+    "expected_answer_language": "ar",
+    "expected_doc_name": "Rules.pdf",
+    "expected_pages": [4],
+    "expected_keywords": ["TUE", "Tuesday", "الثلاثاء", "ringframe"],
+    "expected_grounded": true
+  },
+  {
+    "id": "ethics_ar_anti_corruption",
+    "question": "ما هي طرق مواجهة الفساد بالتركيز على الجانب الأخلاقي؟",
+    "expected_route": "subject_material",
+    "expected_answer_language": "ar",
+    "expected_doc_name": "اخلاقيات_مهنية.pdf",
+    "expected_pages": [3],
+    "expected_keywords": ["الأمانة", "الشفافية", "المحاسبة", "تبسيط"],
+    "expected_grounded": true
+  },
+  {
+    "id": "general_ar_greeting",
+    "question": "مرحبا، كيف يمكنك مساعدتي في دراستي؟",
+    "expected_route": "general_query",
+    "expected_answer_language": "ar",
+    "expected_doc_name": null,
+    "expected_pages": [],
+    "expected_keywords": [],
+    "expected_grounded": true
+  },
+  {
+    "id": "out_of_scope_fallback",
+    "question": "What is the exact tuition fee per credit hour for the Medical School in 2027?",
+    "expected_route": "university_rules",
+    "expected_answer_language": "en",
+    "expected_doc_name": null,
+    "expected_pages": [],
+    "expected_keywords": [],
+    "expected_grounded": false
+  }
+]
